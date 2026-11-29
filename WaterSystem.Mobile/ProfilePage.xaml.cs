@@ -10,7 +10,7 @@ public partial class ProfilePage : ContentPage
 
     private byte[]? _selectedImageBytes;
 
-    private const string ApiBaseUrl = "https://10.0.2.2:7276/";
+    private const string ApiBaseUrl = "https://watersystem1.runasp.net/";
 
     public ProfilePage(UserInfo user)
     {

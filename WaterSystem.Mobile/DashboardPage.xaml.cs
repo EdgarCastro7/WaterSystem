@@ -10,7 +10,7 @@ namespace WaterSystem.Mobile
 
         private readonly UserInfo _user;
 
-        private const string ApiBaseUrl = "https://10.0.2.2:7276/";
+        private const string ApiBaseUrl = "https://watersystem1.runasp.net/";
 
         public DashboardPage(UserInfo user)
         {

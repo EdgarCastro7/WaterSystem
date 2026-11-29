@@ -37,6 +37,7 @@ namespace WaterSystem.Controllers
                 LastName = model.LastName,
                 Email = model.Email,
                 Address = model.Address,
+                PhoneNumber = model.PhoneNumber,
                 RequestDate = DateTime.Today,
                 Status = "Pending"
             };

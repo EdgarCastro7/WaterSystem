@@ -9,9 +9,10 @@ namespace WaterSystem.Mobile
     public partial class UsagePage : ContentPage
     {
         private readonly DashboardService _dashboardService;
+
         private readonly UserInfo _user;
 
-        private const string ApiBaseUrl = "https://10.0.2.2:7276/";
+        private const string ApiBaseUrl = "https://watersystem1.runasp.net/";
 
         public UsagePage(UserInfo user)
         {

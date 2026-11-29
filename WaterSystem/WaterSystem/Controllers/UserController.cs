@@ -404,7 +404,8 @@ namespace WaterSystem.Controllers
                 FirstName = request.FirstName,
                 LastName = request.LastName,
                 Username = request.Email,
-                Address = request.Address
+                Address = request.Address,
+                PhoneNumber = request.PhoneNumber,
             };
 
             ViewBag.FromRequest = true;

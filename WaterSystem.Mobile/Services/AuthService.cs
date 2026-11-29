@@ -1,5 +1,4 @@
-﻿
-using System.Net.Http.Json;
+﻿using System.Net.Http.Json;
 using System.Text.Json;
 
 namespace WaterSystem.Mobile.Services;
@@ -8,7 +7,7 @@ public class AuthService
 {
     private readonly HttpClient _httpClient;
 
-    private const string ApiUrl = "https://10.0.2.2:7276/";
+    private const string ApiUrl = "https://watersystem1.runasp.net/";
 
     public AuthService()
     {
@@ -41,22 +40,41 @@ public class AuthService
                 "api/AuthApi/login",
                 loginData);
 
+            var responseContent = await response.Content.ReadAsStringAsync();
+
+            System.Diagnostics.Debug.WriteLine(
+                $"LOGIN STATUS: {(int)response.StatusCode}");
+
+            System.Diagnostics.Debug.WriteLine(
+                $"LOGIN RESPONSE: {responseContent}");
+
             if (!response.IsSuccessStatusCode)
             {
                 return null;
             }
 
-            var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
+            var result = System.Text.Json.JsonSerializer
+                .Deserialize<LoginResponse>(
+                    responseContent,
+                    new System.Text.Json.JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true
+                    });
 
             if (result?.Token != null)
             {
-                await SecureStorage.Default.SetAsync("auth_token", result.Token);
+                await SecureStorage.Default.SetAsync(
+                    "auth_token",
+                    result.Token);
             }
 
             return result;
         }
-        catch (Exception)
+        catch (Exception ex)
         {
+            System.Diagnostics.Debug.WriteLine(
+                $"LOGIN ERROR: {ex}");
+
             return null;
         }
     }

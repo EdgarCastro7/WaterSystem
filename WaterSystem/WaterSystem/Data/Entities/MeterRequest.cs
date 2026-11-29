@@ -20,6 +20,11 @@ namespace WaterSystem.Data.Entities
         public string Email { get; set; } = null!;
 
         [Required]
+        [Phone]
+        [Display(Name = "Phone Number")]
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        [Required]
         public string Address { get; set; } = null!;
 
         [DataType(DataType.Date)]

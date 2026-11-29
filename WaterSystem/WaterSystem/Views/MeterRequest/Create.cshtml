@@ -1,4 +1,5 @@
-﻿@model WaterSystem.Models.MeterRequestViewModel
+﻿
+@model WaterSystem.Models.MeterRequestViewModel
 
 @{
     ViewData["Title"] = "Request Meter Installation";
@@ -34,6 +35,12 @@
             </div>
 
             <div class="mb-3">
+                <label asp-for="PhoneNumber" class="form-label"></label>
+                <input asp-for="PhoneNumber" class="form-control" type="tel" />
+                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
                 <label asp-for="Address" class="form-label"></label>
                 <input asp-for="Address" class="form-control" />
                 <span asp-validation-for="Address" class="text-danger"></span>
@@ -49,5 +56,4 @@
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
 }
-
 

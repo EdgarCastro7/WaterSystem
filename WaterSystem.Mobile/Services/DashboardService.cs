@@ -10,7 +10,7 @@ namespace WaterSystem.Mobile.Services
     {
         private readonly HttpClient _httpClient;
 
-        private const string ApiUrl = "https://10.0.2.2:7276/";
+        private const string ApiUrl = "https://watersystem1.runasp.net/";
 
         public DashboardService()
         {

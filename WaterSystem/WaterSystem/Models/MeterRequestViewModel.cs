@@ -17,6 +17,11 @@ namespace WaterSystem.Models
         public string Email { get; set; } = null!;
 
         [Required]
+        [Phone]
+        [Display(Name = "Phone Number")]
+        public string PhoneNumber { get; set; } = string.Empty;
+
+        [Required]
         [Display(Name = "Installation Address")]
         public string Address { get; set; } = null!;
     }

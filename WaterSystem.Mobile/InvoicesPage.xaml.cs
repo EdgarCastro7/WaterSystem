@@ -11,7 +11,7 @@ namespace WaterSystem.Mobile
         private readonly InvoiceService _invoiceService;
         private readonly UserInfo _user;
 
-        private const string ApiBaseUrl = "https://10.0.2.2:7276/";
+        private const string ApiBaseUrl = "https://watersystem1.runasp.net/";
 
         public InvoicesPage(UserInfo user)
         {
