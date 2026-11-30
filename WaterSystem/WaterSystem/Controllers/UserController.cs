@@ -207,6 +207,27 @@ namespace WaterSystem.Controllers
                 return NotFound();
             }
 
+            if (user.IsActive && !model.IsActive && await _userHelper.IsUserInRoleAsync(user, "Client"))
+            {
+                var hasActiveMeters = await _context.Meters.AnyAsync(m => m.UserId == user.Id && m.IsActive);
+
+                if (hasActiveMeters)
+                {
+                    TempData["Error"] = "This client cannot be deactivated because they still have active meters.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var hasPendingInvoices = await _context.Invoices.AnyAsync(i => i.UserId == user.Id && !i.Payment && i.Status != "Rejected");
+
+                if (hasPendingInvoices)
+                {
+                    TempData["Error"] = "This client cannot be deactivated because they have unpaid invoices.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+
             var existingUser = await _userHelper.GetUserByEmailAsync(model.Username);
 
             if (existingUser != null && existingUser.Id != user.Id)
@@ -291,6 +312,27 @@ namespace WaterSystem.Controllers
                 if (activeAdmins <= 1)
                 {
                     ModelState.AddModelError(string.Empty, "The last active administrator cannot be deactivated.");
+
+                    return RedirectToAction(nameof(Index));
+                }
+            }
+
+            if (user.IsActive && await _userHelper.IsUserInRoleAsync(user, "Client"))
+            {
+                var hasActiveMeters = await _context.Meters.AnyAsync(m => m.UserId == user.Id && m.IsActive);
+
+                if (hasActiveMeters)
+                {
+                    TempData["Error"] = "This client cannot be deactivated because they still have active meters.";
+
+                    return RedirectToAction(nameof(Index));
+                }
+
+                var hasPendingInvoices = await _context.Invoices.AnyAsync(i => i.UserId == user.Id && !i.Payment && i.Status != "Rejected");
+
+                if (hasPendingInvoices)
+                {
+                    TempData["Error"] = "This client cannot be deactivated because they have unpaid invoices.";
 
                     return RedirectToAction(nameof(Index));
                 }

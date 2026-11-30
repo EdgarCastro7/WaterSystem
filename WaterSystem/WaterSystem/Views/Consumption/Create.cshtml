@@ -21,9 +21,15 @@
             <div class="mb-3">
                 <label asp-for="MeterId" class="form-label">Meter</label>
                 <select asp-for="MeterId"
-                        class="form-control"
-                        asp-items="@(new SelectList(meters, "Id", "Id"))">
+                        class="form-control">
                     <option value="">-- Select Meter --</option>
+
+                    @foreach (var meter in meters)
+                    {
+                        <option value="@meter.Id">
+                            @meter.Id - @meter.User.FullName | @meter.User.Address
+                        </option>
+                    }
                 </select>
                 <span asp-validation-for="MeterId" class="text-danger"></span>
             </div>

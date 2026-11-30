@@ -58,11 +58,10 @@ namespace WaterSystem.Controllers
         }
 
 
-
         [Authorize(Roles = "Employee, Client")]
         public async Task<IActionResult> Create()
         {
-            var meters = await _meterRepository.GetAll().Where(m => m.IsActive).ToListAsync();
+            var meters = await _meterRepository.GetAll().Include(m => m.User).Where(m => m.IsActive && m.User != null && m.User.IsActive).ToListAsync();
 
             if (User.IsInRole("Client"))
             {
@@ -99,6 +98,13 @@ namespace WaterSystem.Controllers
                 if (meter == null)
                 {
                     return NotFound();
+                }
+
+                var meterOwner = await _userHelper.GetUserByIdAsync(meter.UserId);
+
+                if (meterOwner == null || !meterOwner.IsActive)
+                {
+                    return BadRequest("Cannot create a consumption for an inactive client.");
                 }
 
                 if (User.IsInRole("Client"))
