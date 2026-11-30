@@ -76,6 +76,7 @@ namespace WaterSystem.Controllers
                 LastName = user.LastName,
                 Email = user.Email!,
                 Address = model.Address,
+                PhoneNumber = user.PhoneNumber,
                 RequestDate = DateTime.Today,
                 Status = "Pending",
                 UserId = user.Id
@@ -87,9 +88,10 @@ namespace WaterSystem.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+
         [HttpPost]
         [ValidateAntiForgeryToken]
-        [Authorize(Roles = "Employee")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> CreateFromRequest(int id)
         {
             var request = await _context.MeterRequests.FindAsync(id);
@@ -127,6 +129,7 @@ namespace WaterSystem.Controllers
 
             return RedirectToAction(nameof(Index), "MeterRequest");
         }
+
 
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create()
@@ -219,7 +222,7 @@ namespace WaterSystem.Controllers
             return View(meter);
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = "Admin,Employee,Client")]
         public async Task<IActionResult> Details(int? id)
         {
             if (id == null)
@@ -227,11 +230,21 @@ namespace WaterSystem.Controllers
                 return NotFound();
             }
 
-            var meter = await _genericRepository.GetByIdAsync(id.Value);
+            var meter = await _context.Meters.Include(m => m.User).FirstOrDefaultAsync(m => m.Id == id.Value);
 
             if (meter == null)
             {
                 return NotFound();
+            }
+
+            if (User.IsInRole("Client"))
+            {
+                var user = await _userHelper.GetUserByEmailAsync(User.Identity!.Name!);
+
+                if (user == null || meter.UserId != user.Id)
+                {
+                    return Forbid();
+                }
             }
 
             return View(meter);

@@ -85,49 +85,39 @@
                                     }
                                     else if (request.Status == "Approved")
                                     {
-                                        @if (request.UserId == null)
-                                        {
-                                            <form asp-action="ForwardToAdmin" asp-route-id="@request.Id" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <button type="submit" class="btn btn-primary btn-sm">
-                                                    <i class="bi bi-arrow-right-circle me-1"></i> Forward to Admin
-                                                </button>
-                                            </form>
-                                        }
-                                        else
-                                        {
-                                            <form asp-controller="Meter" asp-action="CreateFromRequest"
-                                                  asp-route-id="@request.Id" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <button type="submit" class="btn btn-success btn-sm">
-                                                    <i class="bi bi-plus-circle me-1"></i> Create Additional Meter
-                                                </button>
-                                            </form>
-                                        }
+                                        <form asp-action="ForwardToAdmin" asp-route-id="@request.Id" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn btn-primary btn-sm">
+                                                <i class="bi bi-arrow-right-circle me-1"></i> Forward to Admin
+                                            </button>
+                                        </form>
                                     }
                                     else if (request.Status == "ForwardedToAdmin")
                                     {
-                                        @if (request.UserId == null)
+                                        @if (User.IsInRole("Admin"))
                                         {
-                                            <a asp-controller="User" asp-action="CreateFromRequest"
-                                               asp-route-id="@request.Id" class="btn btn-primary btn-sm">
-                                                <i class="bi bi-person-plus me-1"></i> Create Client Account
-                                            </a>
+                                            @if (request.UserId == null)
+                                            {
+                                                <a asp-controller="User" asp-action="CreateFromRequest"
+                                                   asp-route-id="@request.Id" class="btn btn-primary btn-sm">
+                                                    <i class="bi bi-person-plus me-1"></i> Create Client Account
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <form asp-controller="Meter" asp-action="CreateFromRequest"
+                                                      asp-route-id="@request.Id" method="post">
+                                                    @Html.AntiForgeryToken()
+                                                    <button type="submit" class="btn btn-success btn-sm">
+                                                        <i class="bi bi-plus-circle me-1"></i> Create Additional Meter
+                                                    </button>
+                                                </form>
+                                            }
                                         }
                                         else
                                         {
-                                            <form asp-controller="Meter" asp-action="CreateFromRequest"
-                                                  asp-route-id="@request.Id" method="post">
-                                                @Html.AntiForgeryToken()
-                                                <button type="submit" class="btn btn-success btn-sm">
-                                                    <i class="bi bi-plus-circle me-1"></i> Create Additional Meter
-                                                </button>
-                                            </form>
+                                            <span class="text-muted">Forwarded to Admin</span>
                                         }
-                                    }
-                                    else
-                                    {
-                                        <span class="text-muted">Already processed</span>
                                     }
                                 </td>
                             </tr>

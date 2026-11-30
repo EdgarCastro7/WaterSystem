@@ -128,7 +128,7 @@ namespace WaterSystem.Controllers
 
             if (User.IsInRole("Admin"))
             {
-                allRequests = allRequests.Where(r => r.UserId == null && r.Status == "ForwardedToAdmin").ToList();
+                allRequests = allRequests.Where(r => r.Status == "ForwardedToAdmin").ToList();
             }
 
             return View(allRequests);
