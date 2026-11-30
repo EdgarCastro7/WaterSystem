@@ -48,8 +48,15 @@ namespace WaterSystem.Controllers
         }
 
         [Authorize(Roles = "Client")]
-        public IActionResult RequestAdditional()
+        public async Task<IActionResult> RequestAdditional()
         {
+            var user = await _userHelper.GetUserByEmailAsync(User.Identity!.Name!);
+
+            if (user == null || !user.IsActive)
+            {
+                return Forbid();
+            }
+
             return View(new AdditionalMeterRequestViewModel());
         }
 

@@ -58,6 +58,7 @@ namespace WaterSystem.Controllers
         }
 
 
+
         [Authorize(Roles = "Employee, Client")]
         public async Task<IActionResult> Create()
         {
@@ -72,6 +73,11 @@ namespace WaterSystem.Controllers
                     return NotFound("Client not found");
                 }
 
+                if (!client.IsActive)
+                {
+                    return Forbid();
+                }
+
                 meters = meters.Where(m => m.UserId == client.Id).ToList();
             }
 
@@ -79,6 +85,7 @@ namespace WaterSystem.Controllers
 
             return View(new ConsumptionViewModel());
         }
+
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -104,6 +111,11 @@ namespace WaterSystem.Controllers
                     }
 
                     if (client.Id != meter.UserId)
+                    {
+                        return Forbid();
+                    }
+
+                    if (!client.IsActive)
                     {
                         return Forbid();
                     }

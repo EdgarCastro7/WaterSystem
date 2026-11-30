@@ -40,41 +40,22 @@ public class AuthService
                 "api/AuthApi/login",
                 loginData);
 
-            var responseContent = await response.Content.ReadAsStringAsync();
-
-            System.Diagnostics.Debug.WriteLine(
-                $"LOGIN STATUS: {(int)response.StatusCode}");
-
-            System.Diagnostics.Debug.WriteLine(
-                $"LOGIN RESPONSE: {responseContent}");
-
             if (!response.IsSuccessStatusCode)
             {
                 return null;
             }
 
-            var result = System.Text.Json.JsonSerializer
-                .Deserialize<LoginResponse>(
-                    responseContent,
-                    new System.Text.Json.JsonSerializerOptions
-                    {
-                        PropertyNameCaseInsensitive = true
-                    });
+            var result = await response.Content.ReadFromJsonAsync<LoginResponse>();
 
             if (result?.Token != null)
             {
-                await SecureStorage.Default.SetAsync(
-                    "auth_token",
-                    result.Token);
+                await SecureStorage.Default.SetAsync("auth_token", result.Token);
             }
 
             return result;
         }
-        catch (Exception ex)
+        catch (Exception)
         {
-            System.Diagnostics.Debug.WriteLine(
-                $"LOGIN ERROR: {ex}");
-
             return null;
         }
     }
